@@ -39,8 +39,9 @@ namespace Projeto_Pratica
             txtCpfCnpj.KeyPress -= ApenasNumeros;
             txtCpfCnpj.KeyPress += ApenasNumeros;
 
-            txtRgInscEstadual.KeyPress -= ApenasNumeros;
-            txtRgInscEstadual.KeyPress += ApenasNumeros;
+            txtRgInscEstadual.CharacterCasing = CharacterCasing.Upper;
+            txtRgInscEstadual.KeyPress -= ApenasNumerosOuIsento;
+            txtRgInscEstadual.KeyPress += ApenasNumerosOuIsento;
 
             txtTelefone.KeyPress -= ApenasNumeros;
             txtTelefone.KeyPress += ApenasNumeros;
@@ -49,9 +50,48 @@ namespace Projeto_Pratica
             txtCep.KeyPress += ApenasNumeros;
         }
 
+        // RG / Inscrição Estadual: aceita só números, ou a palavra ISENTO (somente Pessoa Jurídica)
+        public void ApenasNumerosOuIsento(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+                return;
+
+            string texto = txtRgInscEstadual.Text;
+            bool comecaComLetra = texto.Length > 0 && char.IsLetter(texto[0]);
+
+            if (char.IsDigit(e.KeyChar))
+            {
+                e.Handled = comecaComLetra; // não mistura números com ISENTO
+                return;
+            }
+
+            if (!isFisica && char.IsLetter(e.KeyChar))
+            {
+                char letra = char.ToUpper(e.KeyChar);
+                string novoTexto = texto.Remove(txtRgInscEstadual.SelectionStart, txtRgInscEstadual.SelectionLength)
+                                        .Insert(txtRgInscEstadual.SelectionStart, letra.ToString());
+
+                if ("ISENTO".StartsWith(novoTexto))
+                {
+                    e.KeyChar = letra;
+                    return;
+                }
+            }
+
+            e.Handled = true;
+        }
         public override bool ValidacaoCampos()
         {
             base.ValidacaoCampos();
+
+            // --- RG / Inscrição Estadual ---
+            string rgIe = txtRgInscEstadual.Text.Trim();
+            if (rgIe.Length > 0 && char.IsLetter(rgIe[0]) && (isFisica || rgIe != "ISENTO"))
+            {
+                MessageBox.Show(isFisica ? "O RG deve conter apenas números." : "Inscrição Estadual inválida. Informe apenas números ou ISENTO.", "Validação", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRgInscEstadual.Focus();
+                return false;
+            }
 
             // --- CPF ou CNPJ ---
             string doc = txtCpfCnpj.Text.Trim();

@@ -125,7 +125,7 @@ namespace Projeto_Pratica
             txtDesconto.Text = "0";
             listaParcelas.Clear();
             listVParcelas.Items.Clear();
-            LimparCamposParcela();
+            FinalizarEdicaoParcela();
         }
 
 
@@ -148,7 +148,7 @@ namespace Projeto_Pratica
             else
                 CarregarParcelasNaListView();
 
-            LimparCamposParcela();
+            FinalizarEdicaoParcela();
         }
 
 
