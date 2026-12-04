@@ -55,25 +55,25 @@
             this.clmEmail,
             this.clmTelefone,
             this.clmAtivo});
-            this.listV.Size = new System.Drawing.Size(1495, 555);
+            this.listV.Size = new System.Drawing.Size(1507, 555);
             this.listV.SelectedIndexChanged += new System.EventHandler(this.listV_SelectedIndexChanged);
             this.listV.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.listV_MouseDoubleClick);
             // 
             // btnExcluir
             // 
-            this.btnExcluir.Location = new System.Drawing.Point(1378, 644);
+            this.btnExcluir.Location = new System.Drawing.Point(1342, 644);
             // 
             // btnAlterar
             // 
-            this.btnAlterar.Location = new System.Drawing.Point(1292, 644);
+            this.btnAlterar.Location = new System.Drawing.Point(1256, 644);
             // 
             // btnIncluir
             // 
-            this.btnIncluir.Location = new System.Drawing.Point(1206, 644);
+            this.btnIncluir.Location = new System.Drawing.Point(1170, 644);
             // 
             // btnSair
             // 
-            this.btnSair.Location = new System.Drawing.Point(1464, 644);
+            this.btnSair.Location = new System.Drawing.Point(1428, 644);
             // 
             // clmNomeRazaoSocial
             // 
@@ -133,9 +133,7 @@
             // frmConsultaCliente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.ClientSize = new System.Drawing.Size(1567, 689);
-            this.MaximumSize = new System.Drawing.Size(0, 0);
-            this.MinimumSize = new System.Drawing.Size(0, 0);
+            this.ClientSize = new System.Drawing.Size(1535, 686);
             this.Name = "frmConsultaCliente";
             this.Text = "Consulta de Cliente ";
             this.ResumeLayout(false);
